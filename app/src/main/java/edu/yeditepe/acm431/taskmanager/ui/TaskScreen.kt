@@ -86,6 +86,15 @@ fun TaskScreenContent(
                     onClick = {
                         // TODO Q2-1: Trim and validate taskTitle.
                         // If it is not blank, call onAddTask(...) and clear the field.
+                        /*Find `TODO Q2`.
+- Read and validate the entered title.
+- Call `viewModel.addTask(...)`.
+- Clear the input after a valid add.
+- Connect each task checkbox to `viewModel.updateTaskCompletion(...)`.*/
+                        var tasks = viewModel.addTask(tasks)
+                        onAddTask(taskTitle)
+
+
                     }
                 ) {
                     Text("Add")
@@ -97,17 +106,37 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+                    val isLoading: Boolean = false
                 }
+                    //var isLoading by remember {MutableStateOf(false)}
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+                    Text(
+                        text = "There are no tasks."
+                    )
                 }
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
                     // Reuse TaskItem for every row.
-                    // TODO Q2-2: Pass a callback that calls
+                    LazyColumn {
+                        items(
+                            items = tasks,
+                            key = { article -> article.id }
+                        ) { article ->
+                            ListItem(
+                                headlineContent = { Text(article.tasks) }
+                            )
+                        }
+
+                        // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
+                        onTaskCompletionChange()
+                        it.id==taskId
+                        value=newCompletionValue
+
+
                 }
             }
         }
